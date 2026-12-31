@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FARIS IRFAN'S Preloved Shop — Curated Vintage &amp; Secondhand Finds</title>
+  <meta name="description" content="Discover hand-picked, verified preloved clothing, leather goods, and vintage accessories at FARIS IRFAN'S Preloved Shop." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <!-- Announcement Bar -->
+  <div class="announcement-bar" role="region" aria-label="Store announcements">
+    <p>
+      Free standard shipping on orders over <strong data-free-ship-label>RM150</strong>
+      <span class="dot" aria-hidden="true">•</span>
+      Use code <strong>FIRST10</strong> for 10% off your first find
+      <span class="dot" aria-hidden="true">•</span>
+      Every piece is laundered, inspected &amp; ready to wear
+    </p>
+  </div>
+
+  <!-- Header -->
+  <header class="site-header" id="siteHeader">
+    <div class="container header-inner">
+      <a href="#top" class="brand" aria-label="FARIS IRFAN'S Preloved Shop Home">
+        <span class="brand-mark" aria-hidden="true">FI</span>
+        <span class="brand-text">
+          <span class="brand-name">FARIS IRFAN'S</span>
+          <span class="brand-sub">Preloved Shop</span>
+        </span>
+      </a>
+
+      <nav class="primary-nav" aria-label="Primary navigation">
+        <a href="#catalog" class="nav-link">Shop All</a>
+        <a href="#catalog" class="nav-link" data-nav-cat="Outerwear">Outerwear</a>
+        <a href="#catalog" class="nav-link" data-nav-cat="Tops">Tops</a>
+        <a href="#catalog" class="nav-link" data-nav-cat="Footwear">Footwear</a>
+        <a href="#how-it-works" class="nav-link">Promise</a>
+      </nav>
+
+      <div class="header-actions">
+        <label class="sr-only" for="currencySelect">Currency</label>
+        <select id="currencySelect" class="currency-select" aria-label="Select currency">
+          <option value="MYR">MYR (RM)</option>
+          <option value="SGD">SGD (S$)</option>
+          <option value="USD">USD ($)</option>
+        </select>
+
+        <button type="button" class="icon-btn" id="openOrdersBtn" title="My Orders" aria-label="View order history">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M6 3h12l2 4v13a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7l2-4Z"/>
+            <path d="M4 7h16"/>
+            <path d="M9 12h6"/>
+            <path d="M9 16h4"/>
+          </svg>
+          <span class="badge badge-subtle" id="ordersCountBadge" hidden>0</span>
+        </button>
+
+        <button type="button" class="icon-btn" id="wishlistFilterBtn" title="Saved Items" aria-label="Show saved items" aria-pressed="false">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>
+          </svg>
+          <span class="badge badge-subtle" id="wishlistCountBadge" hidden>0</span>
+        </button>
+
+        <button type="button" class="bag-btn" id="openBagBtn" aria-label="Open shopping bag">
+          <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M6 7h12l1 13H5L6 7Z"/>
+            <path d="M9 7V5a3 3 0 0 1 6 0v2"/>
+          </svg>
+          <span class="bag-label">Bag</span>
+          <span class="bag-count" id="bagCountBadge">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Hero Section -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <p class="eyebrow">
+            <span class="eyebrow-dot" aria-hidden="true"></span>
+            Drop 04 • Hand-Picked Preloved Archive
+          </p>
+          <h1>Secondhand pieces, <em>curated</em> for a second life.</h1>
+          <p class="hero-lead">
+            Welcome to <strong>FARIS IRFAN'S Preloved Shop</strong> — a small, independent thrift archive of verified denim, knitwear, leather goods, and timeless vintage staples. Browse, select your favorites, and check out in seconds.
+          </p>
+          <div class="hero-actions">
+            <a href="#catalog" class="btn btn-primary btn-lg">Explore Collection</a>
+            <button type="button" class="btn btn-ghost btn-lg" id="heroQuickBagBtn">
+              View Selected (<span id="heroBagCount">0</span>)
+            </button>
+          </div>
+          <dl class="hero-stats">
+            <div>
+              <dt id="statAvailable">6</dt>
+              <dd>Ready-to-ship finds</dd>
+            </div>
+            <div>
+              <dt>100%</dt>
+              <dd>Inspected &amp; steamed</dd>
+            </div>
+            <div>
+              <dt>1-of-1</dt>
+              <dd>Most pieces unique</dd>
+            </div>
+          </dl>
+        </div>
+
+        <div class="hero-media">
+          <div class="hero-collage" aria-label="Featured preloved finds">
+            <button type="button" class="collage-card collage-main" data-hero-item="firf-001" aria-label="View 90s Washed Indigo Denim Jacket">
+              <img src="assets/item-denim-jacket.jpg" alt="90s Washed Indigo Denim Jacket" />
+              <span class="collage-tag">
+                <strong>90s Denim Jacket</strong>
+                <span data-hero-price="firf-001">RM128.00</span>
+              </span>
+            </button>
+            <button type="button" class="collage-card collage-top-right" data-hero-item="firf-006" aria-label="View Cream &amp; Forest Retro Suede Runners">
+              <img src="assets/item-retro-sneakers.jpg" alt="Cream and forest green suede retro running sneakers" />
+              <span class="collage-tag">
+                <strong>Retro Suede Runners</strong>
+                <span data-hero-price="firf-006">RM118.00</span>
+              </span>
+            </button>
+            <button type="button" class="collage-card collage-bottom-right" data-hero-item="firf-008" aria-label="View Geometric Mustard Silk Twill Scarf">
+              <img src="assets/item-silk-scarf.jpg" alt="Geometric mustard gold silk twill scarf" />
+              <span class="collage-tag">
+                <strong>Silk Twill Scarf</strong>
+                <span data-hero-price="firf-008">RM54.00</span>
+              </span>
+            </button>
+          </div>
+          <div class="hero-float-card">
+            <span class="hero-float-label">Collector Promise</span>
+            <strong>Honest grading, real measurements.</strong>
+            <span class="hero-float-meta">Tap any piece to inspect &amp; select.</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Catalog & Filters -->
+    <section class="catalog-section" id="catalog">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">The Rack</p>
+            <h2>Browse &amp; Select Finds</h2>
+          </div>
+          <p class="section-count" id="catalogCountLabel">Showing 6 items</p>
+        </div>
+
+        <div class="toolbar" role="region" aria-label="Filter and sort products">
+          <div class="category-tabs" id="categoryTabs" role="tablist" aria-label="Product categories">
+            <button type="button" class="tab is-active" role="tab" aria-selected="true" data-category="All">All</button>
+            <button type="button" class="tab" role="tab" aria-selected="false" data-category="Outerwear">Outerwear</button>
+            <button type="button" class="tab" role="tab" aria-selected="false" data-category="Tops">Tops</button>
+            <button type="button" class="tab" role="tab" aria-selected="false" data-category="Bottoms">Bottoms</button>
+            <button type="button" class="tab" role="tab" aria-selected="false" data-category="Footwear">Footwear</button>
+            <button type="button" class="tab" role="tab" aria-selected="false" data-category="Accessories">Accessories</button>
+          </div>
+
+          <div class="toolbar-controls">
+            <div class="search-field">
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="11" cy="11" r="7"/>
+                <path d="m20 20-3.5-3.5"/>
+              </svg>
+              <label for="searchInput" class="sr-only">Search items</label>
+              <input id="searchInput" type="search" placeholder="Search denim, leather, size..." autocomplete="off" />
+            </div>
+
+            <label class="sr-only" for="conditionFilter">Filter by condition</label>
+            <select id="conditionFilter" class="control-select">
+              <option value="All">All Conditions</option>
+              <option value="Like New">Like New (9.5–10)</option>
+              <option value="Excellent">Excellent (8.5–9)</option>
+              <option value="Vintage Gem">Vintage Gem</option>
+            </select>
+
+            <label class="sr-only" for="sortSelect">Sort items</label>
+            <select id="sortSelect" class="control-select">
+              <option value="featured">Sort: Featured</option>
+              <option value="newest">Sort: Newest Drop</option>
+              <option value="price-asc">Price: Low to High</option>
+              <option value="price-desc">Price: High to Low</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="active-filter-bar" id="activeFilterBar" hidden>
+          <span id="activeFilterText"></span>
+          <button type="button" class="text-link" id="clearFiltersBtn">Clear filters</button>
+        </div>
+
+        <!-- Product Grid -->
+        <div class="product-grid" id="productGrid" aria-live="polite">
+          <!-- Rendered by JS -->
+        </div>
+
+        <!-- Empty State -->
+        <div class="empty-state" id="catalogEmptyState" hidden>
+          <svg viewBox="0 0 24 24" width="38" height="38" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="11" cy="11" r="7"/>
+            <path d="m20 20-3.5-3.5"/>
+          </svg>
+          <h3>No matching preloved finds</h3>
+          <p>Try clearing your search or choosing a different category.</p>
+          <button type="button" class="btn btn-secondary" id="emptyResetBtn">Reset Filters</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Trust / Promise Strip -->
+    <section class="promise-section" id="how-it-works">
+      <div class="container">
+        <div class="promise-head">
+          <p class="eyebrow">How It Works</p>
+          <h2>Simple, transparent thrifting</h2>
+        </div>
+        <div class="promise-grid">
+          <article class="promise-card">
+            <span class="promise-num">01</span>
+            <h3>View Details</h3>
+            <p>Inspect real flat-lay measurements, fabric composition, condition ratings, and honest flaw notes before deciding.</p>
+          </article>
+          <article class="promise-card">
+            <span class="promise-num">02</span>
+            <h3>Select Your Picks</h3>
+            <p>Add finds to your bag, check the exact items you want to buy right now, and apply promo codes in real time.</p>
+          </article>
+          <article class="promise-card">
+            <span class="promise-num">03</span>
+            <h3>Buy &amp; Pay Securely</h3>
+            <p>Choose Card, FPX Online Banking, DuitNow QR, or Cash on Delivery and receive an instant itemized receipt.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <span class="brand-name">FARIS IRFAN'S Preloved Shop</span>
+        <p>Curated secondhand fashion &amp; timeless essentials, inspected by hand and packed plastic-free.</p>
+        <p class="demo-disclaimer">
+          Demo storefront: payments are simulated locally in your browser — no real charges are made.
+        </p>
+      </div>
+      <div class="footer-col">
+        <h4>Shop</h4>
+        <ul>
+          <li><a href="#catalog" data-nav-cat="Outerwear">Outerwear</a></li>
+          <li><a href="#catalog" data-nav-cat="Tops">Tops</a></li>
+          <li><a href="#catalog" data-nav-cat="Bottoms">Bottoms</a></li>
+          <li><a href="#catalog" data-nav-cat="Footwear">Footwear</a></li>
+          <li><a href="#catalog" data-nav-cat="Accessories">Accessories</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Customer Care</h4>
+        <ul>
+          <li><button type="button" class="footer-link-btn" id="footerOrdersBtn">Order History</button></li>
+          <li><button type="button" class="footer-link-btn" id="footerBagBtn">Shopping Bag</button></li>
+          <li><button type="button" class="footer-link-btn" id="footerResetDemoBtn">Reset Demo Store</button></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Promo Codes</h4>
+        <div class="promo-hints">
+          <button type="button" class="promo-chip" data-copy-code="FIRST10" title="Click to copy">
+            <code>FIRST10</code> <span>10% off</span>
+          </button>
+          <button type="button" class="promo-chip" data-copy-code="PRELOVED15" title="Click to copy">
+            <code>PRELOVED15</code> <span>RM15 off &gt; RM120</span>
+          </button>
+        </div>
+      </div>
+    </div>
+    <div class="container footer-bottom">
+      <p>© <span id="yearNow">2026</span> FARIS IRFAN'S Preloved Shop. All rights reserved.</p>
+      <p>Made for conscious wardrobes.</p>
+    </div>
+  </footer>
+
+  <!-- Floating Quick Selection Bar (mobile + when items selected) -->
+  <div class="selection-bar" id="selectionBar" hidden aria-live="polite">
+    <div class="selection-bar-info">
+      <strong id="selectionBarCount">1 item selected</strong>
+      <span id="selectionBarTotal">RM0.00</span>
+    </div>
+    <div class="selection-bar-actions">
+      <button type="button" class="btn btn-ghost btn-sm" id="selectionBarBagBtn">Open Bag</button>
+      <button type="button" class="btn btn-primary btn-sm" id="selectionBarBuyBtn">Buy Selected</button>
+    </div>
+  </div>
+
+  <!-- Backdrop -->
+  <div class="backdrop" id="globalBackdrop" hidden></div>
+
+  <!-- Item Detail Modal -->
+  <div class="modal" id="itemModal" role="dialog" aria-modal="true" aria-labelledby="itemModalTitle" hidden>
+    <div class="modal-surface modal-product">
+      <button type="button" class="modal-close" data-close-modal="itemModal" aria-label="Close item details">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
+      </button>
+      <div class="product-detail-layout" id="itemModalContent">
+        <!-- Rendered by JS -->
+      </div>
+    </div>
+  </div>
+
+  <!-- Shopping Bag Drawer -->
+  <aside class="drawer" id="bagDrawer" role="dialog" aria-modal="true" aria-labelledby="bagDrawerTitle" hidden>
+    <div class="drawer-header">
+      <div>
+        <h2 id="bagDrawerTitle">Your Bag</h2>
+        <p class="drawer-subtitle" id="bagDrawerSubtitle">0 items saved in bag</p>
+      </div>
+      <button type="button" class="modal-close" data-close-drawer="bagDrawer" aria-label="Close shopping bag">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
+      </button>
+    </div>
+
+    <div class="drawer-select-all" id="bagSelectAllRow" hidden>
+      <label class="checkbox-label">
+        <input type="checkbox" id="bagSelectAllCheckbox" checked />
+        <span>Select all for purchase</span>
+      </label>
+      <button type="button" class="text-link danger-link" id="clearBagBtn">Clear bag</button>
+    </div>
+
+    <div class="drawer-body" id="bagDrawerBody">
+      <!-- Rendered by JS -->
+    </div>
+
+    <div class="drawer-footer" id="bagDrawerFooter" hidden>
+      <div class="promo-row">
+        <label for="promoInput" class="sr-only">Promo code</label>
+        <input id="promoInput" type="text" placeholder="Promo code (e.g. FIRST10)" autocomplete="off" />
+        <button type="button" class="btn btn-secondary btn-sm" id="applyPromoBtn">Apply</button>
+      </div>
+      <p class="promo-message" id="promoMessage" aria-live="polite" hidden></p>
+
+      <div class="shipping-preview">
+        <label for="bagShippingSelect">Delivery</label>
+        <select id="bagShippingSelect">
+          <option value="standard">Standard Courier (2–4 days)</option>
+          <option value="express">Express Next-Day</option>
+          <option value="pickup">Self-Pickup / Meetup (Free)</option>
+        </select>
+      </div>
+
+      <dl class="summary-lines">
+        <div>
+          <dt>Selected Subtotal (<span id="bagSelectedCount">0</span>)</dt>
+          <dd id="bagSubtotal">RM0.00</dd>
+        </div>
+        <div id="bagDiscountRow" hidden>
+          <dt>Discount (<span id="bagPromoTag"></span>) <button type="button" class="inline-remove" id="removePromoBtn" aria-label="Remove promo code">×</button></dt>
+          <dd class="discount-value" id="bagDiscount">-RM0.00</dd>
+        </div>
+        <div>
+          <dt>Shipping</dt>
+          <dd id="bagShippingCost">RM8.00</dd>
+        </div>
+        <div class="summary-total">
+          <dt>Total</dt>
+          <dd id="bagTotal">RM0.00</dd>
+        </div>
+      </dl>
+
+      <p class="free-ship-note" id="freeShipProgress"></p>
+
+      <button type="button" class="btn btn-primary btn-block btn-lg" id="proceedCheckoutBtn">
+        Buy Selected Items
+      </button>
+    </div>
+  </aside>
+
+  <!-- Checkout & Payment Modal -->
+  <div class="modal" id="checkoutModal" role="dialog" aria-modal="true" aria-labelledby="checkoutTitle" hidden>
+    <div class="modal-surface modal-checkout">
+      <div class="checkout-topbar">
+        <div class="checkout-brand">
+          <span class="brand-mark small" aria-hidden="true">FI</span>
+          <div>
+            <h2 id="checkoutTitle">Checkout</h2>
+            <p class="checkout-demo-note">Simulated payment • No real charge</p>
+          </div>
+        </div>
+
+        <ol class="stepper" id="checkoutStepper" aria-label="Checkout progress">
+          <li class="step is-active" data-step="1"><span>1</span> Shipping</li>
+          <li class="step" data-step="2"><span>2</span> Payment</li>
+          <li class="step" data-step="3"><span>3</span> Receipt</li>
+        </ol>
+
+        <button type="button" class="modal-close" data-close-modal="checkoutModal" aria-label="Close checkout">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
+        </button>
+      </div>
+
+      <div class="checkout-body" id="checkoutBody">
+        <!-- Rendered by JS -->
+      </div>
+    </div>
+  </div>
+
+  <!-- Orders History Drawer -->
+  <aside class="drawer" id="ordersDrawer" role="dialog" aria-modal="true" aria-labelledby="ordersDrawerTitle" hidden>
+    <div class="drawer-header">
+      <div>
+        <h2 id="ordersDrawerTitle">My Orders</h2>
+        <p class="drawer-subtitle">Saved locally in this browser</p>
+      </div>
+      <button type="button" class="modal-close" data-close-drawer="ordersDrawer" aria-label="Close order history">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
+      </button>
+    </div>
+    <div class="drawer-body" id="ordersDrawerBody">
+      <!-- Rendered by JS -->
+    </div>
+  </aside>
+
+  <!-- Toast Container -->
+  <div class="toast-region" id="toastRegion" role="status" aria-live="polite" aria-atomic="true"></div>
+
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
